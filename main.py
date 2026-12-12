@@ -1,26 +1,19 @@
-"""One-line excuse from a Wi-Fi connection that dropped.
-
-The joke personifies the Wi-Fi as an overwhelmed coworker: it did not
-quit out of spite, it briefly hid from the microwave, the neighbour's
-printer, and a browser with far too many tabs open.
-"""
+"""Wi-Fi excuse entry: one line from the router's point of view."""
 
 import os
+from pathlib import Path
 
-LINE = (
-    "Sorry I vanished mid-call: your microwave was humming, the "
-    "neighbour's printer was shouting, and your 47 tabs all wanted "
-    "me at once, so I took a two-minute mental-health break."
+ENTRY = (
+    "I didn't quit — I was carrying your meeting, your brother's ranked "
+    "match, and a fridge that thinks it's a streaming service, so I took "
+    "a thirty-second nap."
 )
 
 
 def main() -> None:
-    output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    directory = os.path.dirname(output_path)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+    output = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
